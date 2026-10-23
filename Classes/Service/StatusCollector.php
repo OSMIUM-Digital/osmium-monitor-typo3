@@ -22,7 +22,7 @@ final class StatusCollector
 
     public const AGENT_NAME = 'seeyou/monitor';
 
-    public const AGENT_VERSION = '1.0.1';
+    public const AGENT_VERSION = '1.0.2';
 
     public function __construct(
         private readonly PackageManager $packageManager,
@@ -137,7 +137,7 @@ final class StatusCollector
             $components[] = [
                 'type' => 'extension',
                 'key' => $key,
-                'name' => $package->getPackageMetaData()->getTitle() ?: null,
+                'name' => $this->title($package),
                 'composer_name' => $composerName,
                 'version' => $this->installedVersion($package, $composerName),
                 'active' => $this->packageManager->isPackageActive($key),
@@ -148,6 +148,31 @@ final class StatusCollector
         usort($components, static fn (array $a, array $b): int => strcmp($a['key'], $b['key']));
 
         return $components;
+    }
+
+    /**
+     * The title from ext_emconf.php; in Composer mode TYPO3's package metadata holds the Composer description instead.
+     */
+    private function title(PackageInterface $package): ?string
+    {
+        $file = $package->getPackagePath() . 'ext_emconf.php';
+
+        if (is_file($file)) {
+            $title = (static function (string $file, string $_EXTKEY): ?string {
+                $EM_CONF = [];
+                include $file;
+
+                return $EM_CONF[$_EXTKEY]['title'] ?? null;
+            })($file, $package->getPackageKey());
+
+            if (is_string($title) && trim($title) !== '') {
+                return trim($title);
+            }
+        }
+
+        $title = $package->getPackageMetaData()->getTitle();
+
+        return is_string($title) && $title !== '' && mb_strlen($title) <= 80 ? $title : null;
     }
 
     private function composerName(PackageInterface $package): ?string
