@@ -22,7 +22,7 @@ final class StatusCollector
 
     public const AGENT_NAME = 'seeyou/monitor';
 
-    public const AGENT_VERSION = '1.0.2';
+    public const AGENT_VERSION = '1.0.3';
 
     public function __construct(
         private readonly PackageManager $packageManager,
@@ -127,11 +127,13 @@ final class StatusCollector
         $components = [];
 
         foreach ($this->packageManager->getAvailablePackages() as $package) {
-            if ($package->getPackageMetaData()->isFrameworkType()) {
+            $key = $package->getPackageKey();
+
+            // TYPO3 14 also lists the root project ("typo3/app"); extension keys never contain a slash.
+            if ($package->getPackageMetaData()->isFrameworkType() || str_contains($key, '/')) {
                 continue;
             }
 
-            $key = $package->getPackageKey();
             $composerName = $this->composerName($package);
 
             $components[] = [
