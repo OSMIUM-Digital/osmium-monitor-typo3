@@ -9,12 +9,20 @@ Liefert dem seeyou Domain-Tool den Stand der Installation: TYPO3-, PHP- und Date
 ## Installation mit Composer
 
 ```bash
-composer config repositories.seeyou-monitor vcs https://github.com/tg-seeyou/seeyou-monitor-typo3.git
+composer config repositories.seeyou-monitor git git@github.com:tg-seeyou/seeyou-monitor-typo3.git
 composer require seeyou/monitor:^1.0
 vendor/bin/typo3 extension:setup
 ```
 
-Das Repository ist privat. Auf dem Server braucht Composer Lesezugriff, z. B. über ein Deploy-Token oder `composer config github-oauth.github.com <token>`.
+Das Repository ist privat. Typ `git` (nicht `vcs`) sorgt dafür, dass Composer per SSH klont statt ein Zip über die GitHub-API zu laden, das einen Token bräuchte.
+
+**Build in GitHub Actions:** Einen Deploy-Key (nur lesen) für `seeyou-monitor-typo3` anlegen, den privaten Schlüssel als Secret im Projekt-Repo hinterlegen und für `composer install` setzen:
+
+```bash
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/seeyou_monitor -o IdentitiesOnly=yes"
+```
+
+Beispiel: Workflows von `tg-seeyou/seeyou` (Secret `SEEYOU_MONITOR_DEPLOY_KEY`).
 
 ## Installation ohne Composer (ZIP)
 
