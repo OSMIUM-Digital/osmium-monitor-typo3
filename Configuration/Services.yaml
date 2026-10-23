@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Seeyou\Monitor\:
+    resource: '../Classes/*'
+
+  Seeyou\Monitor\Middleware\StatusMiddleware:
+    public: true

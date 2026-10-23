@@ -1,0 +1,48 @@
+# seeyou Monitor (TYPO3-Extension `seeyou_monitor`)
+
+Liefert dem seeyou Domain-Tool den Stand der Installation: TYPO3-, PHP- und Datenbankversion, Extensions mit Versionen, Debug-Einstellung und Scheduler. Die Extension liest nur und ändert nichts.
+
+- TYPO3 12.4 – 14, PHP 8.1 oder neuer
+- Abruf: `GET https://<domain>/.well-known/seeyou-monitor`, nur über HTTPS und mit HMAC-Signatur (Token aus dem Domain-Tool). Ohne gültige Signatur gibt es keine Daten.
+- Protokoll: [Documentation/protocol.md](Documentation/protocol.md)
+
+## Installation mit Composer
+
+```bash
+composer config repositories.seeyou-monitor vcs https://github.com/tg-seeyou/seeyou-monitor-typo3.git
+composer require seeyou/monitor:^1.0
+vendor/bin/typo3 extension:setup
+```
+
+Das Repository ist privat. Auf dem Server braucht Composer Lesezugriff, z. B. über ein Deploy-Token oder `composer config github-oauth.github.com <token>`.
+
+## Installation ohne Composer (ZIP)
+
+1. ZIP aus dem Release herunterladen (`seeyou_monitor_1.0.0.zip`) oder selbst bauen: `git archive --format=zip --prefix=seeyou_monitor/ -o seeyou_monitor_1.0.0.zip v1.0.0`
+2. Im Backend unter *Admin Tools → Erweiterungen* hochladen und aktivieren.
+
+## Token eintragen
+
+Den Token zeigt das Domain-Tool unter *Monitoring → Website → CMS-Agent*.
+
+- **Empfohlen:** Umgebungsvariable `SEEYOU_MONITOR_TOKEN`, z. B. in `.env` oder in der Server-Konfiguration. Sie hat Vorrang.
+- **Alternativ:** *Admin Tools → Einstellungen → Extension-Konfiguration → seeyou_monitor → token*.
+
+Danach im Domain-Tool „Jetzt abrufen“ klicken.
+
+## Prüfen
+
+| Antwort | Bedeutung |
+|---|---|
+| `200` mit JSON | alles in Ordnung |
+| `401 invalid_signature` | Token falsch oder Serverzeit weicht mehr als 5 Minuten ab |
+| `403 https_required` | Aufruf über http; hinter einem Proxy `reverseProxyIP`/`reverseProxySSL` in TYPO3 setzen |
+| `503 not_configured` | Token nicht eingetragen |
+| `404` | Extension nicht aktiv oder Webserver leitet `/.well-known/` nicht an TYPO3 weiter |
+
+## Entwicklung
+
+```bash
+composer install
+vendor/bin/phpunit
+```

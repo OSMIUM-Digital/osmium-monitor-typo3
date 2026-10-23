@@ -1,0 +1,14 @@
+{
+    "schema": 1,
+    "agent": { "name": "seeyou/monitor", "version": "1.0.0" },
+    "generated_at": "2026-10-23T04:00:02+02:00",
+    "cms": { "type": "typo3", "version": "12.4.24", "composer_mode": true, "context": "Production", "debug": false },
+    "php": { "version": "8.3.12", "extensions": ["curl", "gd", "intl", "mbstring", "pdo_mysql", "zip"], "memory_limit": "512M" },
+    "database": { "type": "mariadb", "version": "10.11.6" },
+    "components": [
+        { "type": "extension", "key": "news", "name": "News system", "composer_name": "georgringer/news", "version": "11.4.2", "active": true, "update_version": null },
+        { "type": "extension", "key": "container", "name": "Container", "composer_name": "b13/container", "version": "2.3.6", "active": true, "update_version": null },
+        { "type": "extension", "key": "seeyou_monitor", "name": "seeyou Monitor", "composer_name": "seeyou/monitor", "version": "1.0.0", "active": true, "update_version": null }
+    ],
+    "scheduler": { "last_run": "2026-10-23T03:55:00+02:00", "failed_tasks": 0 }
+}

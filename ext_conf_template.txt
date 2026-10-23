@@ -1,0 +1,2 @@
+# cat=basic; type=string; label=Token aus dem seeyou Domain-Tool (Monitoring → Website → CMS-Agent). Alternativ Umgebungsvariable SEEYOU_MONITOR_TOKEN, die Vorrang hat.
+token =
