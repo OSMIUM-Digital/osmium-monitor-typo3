@@ -23,6 +23,7 @@ Accept: application/json
   5. Ohne konfigurierten Token antwortet der Agent mit `503` und `{"error":"not_configured"}`.
   - Bei Fehlern in 2. oder 3. antwortet er mit `401` und `{"error":"invalid_signature"}`. Es gibt keinen Klartext-Fallback und keine Query-Parameter-Authentifizierung.
 - **Antwort:** `200`, `Content-Type: application/json`, `Cache-Control: no-store`. Der Agent liest nur und schreibt nichts.
+- **Ausweichpfad WordPress:** Viele nginx-Server sperren Pfade mit Punkt (`location ~ /\. { deny all; }`). Das Plugin antwortet deshalb auch auf `/?rest_route=/seeyou-monitor/v1/status` und `/wp-json/seeyou-monitor/v1/status` (abgefangen bei `init`, vor der REST-API). Das Tool nutzt `/?rest_route=…`, wenn `/.well-known/…` mit 403/404 ohne Agent-JSON antwortet. Signatur und Antwort sind identisch.
 - **Weiterleitungen:** Leitet die Domain auf einen anderen Host weiter (z. B. `www.`), folgt das Tool der Weiterleitung einmal und signiert neu für den Ziel-Host.
 
 ## Antwort
@@ -37,7 +38,7 @@ Accept: application/json
 | `cms.version` | string | ja | z. B. `12.4.24`, `6.6.2` |
 | `cms.composer_mode` | bool | ja | TYPO3: Composer-Installation; WordPress: `false` |
 | `cms.context` | string\|null | nein | TYPO3 ApplicationContext (`Production`, `Development/Local` …), WordPress `wp_get_environment_type()` |
-| `cms.debug` | bool | ja | TYPO3: `displayErrors` aktiv bzw. `devIPmask` `*`; WordPress: `WP_DEBUG` |
+| `cms.debug` | bool | ja | Fehlerdetails für Besucher sichtbar. TYPO3: `displayErrors` = 1, oder −1 mit `devIPmask` `*`, oder `FE.debug`; WordPress: `WP_DEBUG` und `WP_DEBUG_DISPLAY` nicht aus |
 | `php.version` | string | ja | `PHP_VERSION` |
 | `php.extensions` | string[] | nein | `get_loaded_extensions()`, kleingeschrieben |
 | `php.memory_limit` | string\|null | nein | `ini_get('memory_limit')` |
@@ -62,6 +63,7 @@ Unbekannte Felder ignoriert das Tool. Neue Pflichtfelder erfordern `schema: 2`.
 | Situation | Meldung |
 |---|---|
 | Verbindung fehlgeschlagen / Timeout (15 s) | `Nicht erreichbar: …` |
+| `403` vom Webserver (ohne Agent-JSON) | `Zugriff vom Webserver verweigert (403)` |
 | `404` | `Agent nicht installiert (404)` |
 | `401` | `Signatur abgelehnt – Token prüfen` |
 | `503` mit `not_configured` | `Token im Agent nicht eingetragen` |

@@ -26,7 +26,7 @@ Beispiel: Workflows von `tg-seeyou/seeyou` (Secret `SEEYOU_MONITOR_DEPLOY_KEY`).
 
 ## Installation ohne Composer (ZIP)
 
-1. ZIP aus dem Release herunterladen (`seeyou_monitor_1.0.0.zip`) oder selbst bauen: `git archive --format=zip --prefix=seeyou_monitor/ -o seeyou_monitor_1.0.0.zip v1.0.0`
+1. ZIP aus dem Release herunterladen (`seeyou_monitor_1.0.3.zip`) oder selbst bauen: `git archive --format=zip --prefix=seeyou_monitor/ -o seeyou_monitor_1.0.3.zip v1.0.3`
 2. Im Backend unter *Admin Tools → Erweiterungen* hochladen und aktivieren.
 
 ## Token eintragen
