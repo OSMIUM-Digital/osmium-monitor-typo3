@@ -22,7 +22,7 @@ final class StatusCollector
 
     public const AGENT_NAME = 'seeyou/monitor';
 
-    public const AGENT_VERSION = '1.0.3';
+    public const AGENT_VERSION = '1.0.4';
 
     public function __construct(
         private readonly PackageManager $packageManager,
