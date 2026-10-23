@@ -22,7 +22,7 @@ final class StatusCollector
 
     public const AGENT_NAME = 'seeyou/monitor';
 
-    public const AGENT_VERSION = '1.0.0';
+    public const AGENT_VERSION = '1.0.1';
 
     public function __construct(
         private readonly PackageManager $packageManager,
@@ -175,7 +175,12 @@ final class StatusCollector
             }
         }
 
-        $version = $package->getPackageMetaData()->getVersion();
+        try {
+            $version = $package->getPackageMetaData()->getVersion();
+        } catch (\Error) {
+            // TYPO3 14 throws for packages without any version (e.g. local path packages without "version" in composer.json).
+            return null;
+        }
 
         return is_string($version) && $version !== '' ? ltrim($version, 'v') : null;
     }
