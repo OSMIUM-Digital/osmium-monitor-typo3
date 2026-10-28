@@ -9,3 +9,7 @@ services:
 
   Seeyou\Monitor\Middleware\StatusMiddleware:
     public: true
+
+  Seeyou\Monitor\Controller\TokenModuleController:
+    public: true
+    tags: ['backend.controller']

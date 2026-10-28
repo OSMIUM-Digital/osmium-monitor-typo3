@@ -1,0 +1,69 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <h1>seeyou Monitor</h1>
+    <p>
+        Das seeyou Domain-Tool ruft hier den Stand der Installation ab. Den Token zeigt das Domain-Tool unter
+        <em>Monitoring → Website → CMS-Agent</em>.
+    </p>
+
+    <h2>Aktueller Token</h2>
+    <f:switch expression="{source}">
+        <f:case value="environment">
+            <f:be.infobox state="0" title="Aus der Umgebungsvariable {environmentVariable}">
+                <p>Token <code>{maskedToken}</code>. Die Umgebungsvariable hat Vorrang vor dem Token in der Datenbank.</p>
+            </f:be.infobox>
+        </f:case>
+        <f:case value="database">
+            <f:be.infobox state="0" title="In der Datenbank gespeichert">
+                <p>Token <code>{maskedToken}</code>. Er bleibt bei Deployments erhalten.</p>
+            </f:be.infobox>
+        </f:case>
+        <f:case value="extension_configuration">
+            <f:be.infobox state="1" title="Aus der Extension-Konfiguration">
+                <p>
+                    Token <code>{maskedToken}</code>. Er steht in <code>config/system/settings.php</code> und geht verloren,
+                    wenn ein Deployment diese Datei überschreibt. Hier speichern, dann liegt er in der Datenbank.
+                </p>
+            </f:be.infobox>
+        </f:case>
+        <f:defaultCase>
+            <f:be.infobox state="2" title="Kein Token eingetragen">
+                <p>Ohne Token liefert die Extension keine Daten an das Domain-Tool.</p>
+            </f:be.infobox>
+        </f:defaultCase>
+    </f:switch>
+
+    <h2>Token speichern</h2>
+    <form action="{actionUri}" method="post">
+        <div class="form-group">
+            <label class="form-label" for="seeyou-monitor-token">Token aus dem Domain-Tool</label>
+            <input
+                type="password"
+                class="form-control"
+                id="seeyou-monitor-token"
+                name="agentToken"
+                autocomplete="off"
+                spellcheck="false"
+                pattern="[A-Za-z0-9]{32,128}"
+                required
+            />
+            <p class="form-text">32 bis 128 Buchstaben und Ziffern. Ein gespeicherter Token wird ersetzt.</p>
+        </div>
+        <button type="submit" class="btn btn-primary">Speichern</button>
+    </form>
+
+    <f:if condition="{source} == 'database'">
+        <form action="{actionUri}" method="post" class="mt-4">
+            <input type="hidden" name="remove" value="1" />
+            <button type="submit" class="btn btn-default">Token aus der Datenbank entfernen</button>
+        </form>
+    </f:if>
+</f:section>
+
+</html>

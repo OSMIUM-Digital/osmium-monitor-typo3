@@ -26,17 +26,18 @@ Beispiel: Workflows von `tg-seeyou/seeyou` (Secret `SEEYOU_MONITOR_DEPLOY_KEY`).
 
 ## Installation ohne Composer (ZIP)
 
-1. ZIP aus dem Release herunterladen (`seeyou_monitor_1.0.4.zip`) oder selbst bauen: `git archive --format=zip --prefix=seeyou_monitor/ -o seeyou_monitor_1.0.4.zip v1.0.4`
+1. ZIP aus dem Release herunterladen (`seeyou_monitor_1.1.0.zip`) oder selbst bauen: `git archive --format=zip --prefix=seeyou_monitor/ -o seeyou_monitor_1.1.0.zip v1.1.0`
 2. Im Backend unter *Admin Tools → Erweiterungen* hochladen und aktivieren.
 
 ## Token eintragen
 
 Den Token zeigt das Domain-Tool unter *Monitoring → Website → CMS-Agent*.
 
-- **Empfohlen:** Umgebungsvariable `SEEYOU_MONITOR_TOKEN`, z. B. in `.env` oder in der Server-Konfiguration. Sie hat Vorrang.
-- **Alternativ:** *Admin Tools → Einstellungen → Extension-Konfiguration → seeyou_monitor → token*.
+- **Empfohlen:** *Admin Tools → seeyou Monitor* (nur für Admins). Der Token wird in der Datenbank (`sys_registry`) gespeichert und übersteht Deployments, die `config/system/settings.php` überschreiben.
+- **Umgebungsvariable** `SEEYOU_MONITOR_TOKEN`, z. B. in `.env` oder in der Server-Konfiguration. Sie hat Vorrang vor allem anderen.
+- **Veraltet:** *Admin Tools → Einstellungen → Extension-Konfiguration → seeyou_monitor → token*. Landet in `settings.php` und geht verloren, wenn ein Deployment diese Datei aus dem Repository neu kopiert. Greift nur, wenn weder Umgebungsvariable noch Datenbank einen Token liefern.
 
-Danach im Domain-Tool „Jetzt abrufen“ klicken.
+Das Modul zeigt, woher der aktive Token kommt. Danach im Domain-Tool „Jetzt abrufen“ klicken.
 
 ## Prüfen
 
