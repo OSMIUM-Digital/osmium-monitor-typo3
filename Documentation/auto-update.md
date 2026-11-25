@@ -80,10 +80,10 @@ Release-Verzeichnisse mit Symlink-Switch (atomarer Wechsel) sind als spätere Au
 Reihenfolge:
 
 1. **Standard:** Cron-Pull (siehe oben).
-2. **SSH-Push durch das Tool:** Das Tool verbindet sich per SSH und startet **dasselbe PHAR** (`updater.phar run --job=<signierter Job>`).
-   Der SSH-Key in `authorized_keys` ist mit `command="php ~/osmium-updater/updater.phar ssh-entry",no-pty,no-port-forwarding,no-agent-forwarding` eingeschränkt. Selbst mit gestohlenem Key ist nur der Updater aufrufbar, keine Shell.
-   Das Tool nutzt diesen Weg automatisch, wenn der Heartbeat ausbleibt (oder fest pro Website konfiguriert).
-3. **Manuell:** Das Tool zeigt den fertigen Befehl (`php updater.phar run --job=…`) zum Kopieren an und alarmiert.
+2. **SSH-Push durch das Tool:** Das Tool verbindet sich per SSH und startet **dasselbe PHAR** (`ssh … run-stdin < auftrag.json` oder `ssh … run`).
+   Der SSH-Key in `authorized_keys` ist mit `restrict,from="<IP des Tools>",command="… updater.phar ssh-entry --config=…"` eingeschränkt (Zeile erzeugt `updater.phar authorized-key`). Selbst mit gestohlenem Key sind nur `run`, `run-stdin`, `check` und `version` aufrufbar, keine Shell, kein scp/sftp, kein Forwarding.
+   `run-stdin` nimmt den signierten Auftrag über stdin an und gibt das Ergebnis über stdout zurück. Das funktioniert auch dann, wenn der Server das Tool per HTTPS nicht erreicht.
+3. **Manuell:** Das Tool zeigt den fertigen Befehl (`php updater.phar run-stdin < auftrag.json`) zum Kopieren an und alarmiert.
 
 Bewusst **kein** Fallback über einen Web-Endpunkt in dieser Extension (Gründe siehe oben).
 
