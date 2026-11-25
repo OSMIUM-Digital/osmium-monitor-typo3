@@ -15,6 +15,7 @@ Liefert dem [Domain-Tool](https://github.com/tg-seeyou/domain-tool) den Stand ei
 - Datenbanktyp und -version (MySQL, MariaDB, PostgreSQL, SQLite)
 - alle Extensions mit Titel, Composer-Name, Version und Status aktiv/inaktiv
 - Scheduler: letzter Lauf und fehlgeschlagene Tasks
+- Composer (ab 2.1): `config.platform.php` und eine Prüfsumme der `composer.lock` für die Auto-Updates ([Konzept](Documentation/auto-update.md))
 
 Daraus erkennt das Domain-Tool Sicherheitslücken, fällige Updates, TYPO3-, PHP- und Datenbank-Versionen ohne Support sowie Änderungen zwischen zwei Abrufen.
 
@@ -125,6 +126,7 @@ vendor/bin/phpunit
 | `Classes/Service/RequestAuthenticator.php` | prüft Zeitstempel und Signatur |
 | `Classes/Service/TokenProvider.php` | liefert den Token aus Umgebung, Datenbank oder Extension-Konfiguration |
 | `Classes/Service/StatusCollector.php` | sammelt die Daten, enthält `AGENT_VERSION` |
+| `Classes/Service/ComposerInfo.php` | liest `config.platform.php` und die Prüfsumme der `composer.lock` |
 | `Classes/Controller/TokenModuleController.php` | Backend-Modul *Admin Tools → Osmium Digital Monitor* |
 
 Das Protokoll ist im Domain-Tool unter `docs/cms-agent/` verbindlich festgelegt. Änderungen erst dort machen und dann hierher kopieren.

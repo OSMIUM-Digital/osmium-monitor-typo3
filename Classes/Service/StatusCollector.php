@@ -22,12 +22,13 @@ final class StatusCollector
 
     public const AGENT_NAME = 'osmium-digital/monitor';
 
-    public const AGENT_VERSION = '2.0.0';
+    public const AGENT_VERSION = '2.1.0';
 
     public function __construct(
         private readonly PackageManager $packageManager,
         private readonly ConnectionPool $connectionPool,
         private readonly Registry $registry,
+        private readonly ComposerInfo $composerInfo,
     ) {}
 
     /**
@@ -51,6 +52,7 @@ final class StatusCollector
                 'extensions' => $this->phpExtensions(),
                 'memory_limit' => ini_get('memory_limit') ?: null,
             ],
+            'composer' => $this->composerInfo->read(Environment::getProjectPath(), Environment::isComposerMode()),
             'database' => $this->database(),
             'components' => $this->components(),
             'scheduler' => $this->scheduler(),

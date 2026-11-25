@@ -43,6 +43,9 @@ Accept: application/json
 | `php.version` | string | ja | `PHP_VERSION` |
 | `php.extensions` | string[] | nein | `get_loaded_extensions()`, kleingeschrieben |
 | `php.memory_limit` | string\|null | nein | `ini_get('memory_limit')` |
+| `composer` | object\|null | nein | nur TYPO3 im Composer-Modus (ab Agent 2.1), sonst `null` |
+| `composer.platform_php` | string\|null | – | `config.platform.php` aus der `composer.json`, z. B. `8.2.0` |
+| `composer.lock_hash` | string\|null | – | `sha256:<hex>` der `composer.lock`; ändert sich bei jedem Paket-Update (siehe `auto-update.md`) |
 | `database.type` | string\|null | ja | `mysql`, `mariadb`, `postgresql`, `sqlite` |
 | `database.version` | string\|null | ja | Serverversion ohne Distributionszusatz, z. B. `10.11.6` |
 | `components[]` | array | ja | Extensions, Plugins, Themes (ohne den Core) |
