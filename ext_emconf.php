@@ -1,13 +1,13 @@
 <?php
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'seeyou Monitor',
-    'description' => 'Liefert dem seeyou Domain-Tool signiert und nur lesend den Stand der Installation (TYPO3-, PHP- und Datenbankversion, Extensions, Scheduler).',
+    'title' => 'Osmium Digital Monitor',
+    'description' => 'Liefert dem Domain-Tool signiert und nur lesend den Stand der Installation (TYPO3-, PHP- und Datenbankversion, Extensions, Scheduler).',
     'category' => 'services',
-    'author' => ':seeyou',
-    'author_company' => ':seeyou',
+    'author' => 'Osmium Digital',
+    'author_company' => 'Osmium Digital',
     'state' => 'stable',
-    'version' => '1.1.0',
+    'version' => '2.0.0',
     'constraints' => [
         'depends' => [
             'typo3' => '12.4.0-14.99.99',
@@ -17,6 +17,6 @@ $EM_CONF[$_EXTKEY] = [
         'suggests' => [],
     ],
     'autoload' => [
-        'psr-4' => ['Seeyou\\Monitor\\' => 'Classes/'],
+        'psr-4' => ['OsmiumDigital\\Monitor\\' => 'Classes/'],
     ],
 ];

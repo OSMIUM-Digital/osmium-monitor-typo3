@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Seeyou\Monitor\Controller;
+namespace OsmiumDigital\Monitor\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use Seeyou\Monitor\Service\TokenProvider;
+use OsmiumDigital\Monitor\Service\TokenProvider;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 
 /**
- * Backend module "Admin Tools → seeyou Monitor": stores the Domain-Tool token in the database, so deployments that
+ * Backend module "Admin Tools → Osmium Digital Monitor": stores the Domain-Tool token in the database, so deployments that
  * overwrite config/system/settings.php do not remove it.
  */
 final class TokenModuleController
 {
-    public const MODULE_IDENTIFIER = 'tools_seeyoumonitor';
+    public const MODULE_IDENTIFIER = 'tools_osmiumdigitalmonitor';
 
     public function __construct(
         private readonly ModuleTemplateFactory $moduleTemplateFactory,
@@ -33,7 +33,7 @@ final class TokenModuleController
         }
 
         $view = $this->moduleTemplateFactory->create($request);
-        $view->setTitle('seeyou Monitor');
+        $view->setTitle('Osmium Digital Monitor');
         $view->assignMultiple([
             'source' => $this->tokenProvider->getSource(),
             'maskedToken' => $this->mask($this->tokenProvider->getToken()),

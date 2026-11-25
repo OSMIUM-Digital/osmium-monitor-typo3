@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Seeyou\Monitor\Service;
+namespace OsmiumDigital\Monitor\Service;
 
 /**
- * Checks the signature of a request from the seeyou Domain-Tool:
+ * Checks the signature of a request from the Domain-Tool:
  * hex(HMAC-SHA256(token, timestamp . "\n" . host)), timestamp within MAX_CLOCK_SKEW seconds.
  */
 final class RequestAuthenticator

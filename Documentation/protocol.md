@@ -1,14 +1,14 @@
-# seeyou-monitor Agent-Protokoll (Schema 1)
+# osmium-digital-monitor Agent-Protokoll (Schema 1)
 
-Vertrag zwischen dem Domain-Tool und den CMS-Agents (TYPO3-Extension `seeyou/monitor`, WordPress-Plugin `seeyou-monitor`).
+Vertrag zwischen dem Domain-Tool und den CMS-Agents (TYPO3-Extension `osmium-digital/monitor`, WordPress-Plugin `osmium-digital-monitor`).
 Diese Datei und die Beispiele `example-typo3.json` / `example-wordpress.json` werden in die Agent-Repos kopiert; Änderungen immer zuerst hier.
 
 ## Abruf (Pull)
 
 ```
-GET https://<host>/.well-known/seeyou-monitor
-X-Seeyou-Timestamp: 1792742400
-X-Seeyou-Signature: 3f1c…   (hex, 64 Zeichen)
+GET https://<host>/.well-known/osmium-digital-monitor
+X-Osmium-Digital-Timestamp: 1792742400
+X-Osmium-Digital-Signature: 3f1c…   (hex, 64 Zeichen)
 Accept: application/json
 ```
 
@@ -23,15 +23,16 @@ Accept: application/json
   5. Ohne konfigurierten Token antwortet der Agent mit `503` und `{"error":"not_configured"}`.
   - Bei Fehlern in 2. oder 3. antwortet er mit `401` und `{"error":"invalid_signature"}`. Es gibt keinen Klartext-Fallback und keine Query-Parameter-Authentifizierung.
 - **Antwort:** `200`, `Content-Type: application/json`, `Cache-Control: no-store`. Der Agent liest nur und schreibt nichts.
-- **Ausweichpfad WordPress:** Viele nginx-Server sperren Pfade mit Punkt (`location ~ /\. { deny all; }`). Das Plugin antwortet deshalb auch auf `/?rest_route=/seeyou-monitor/v1/status` und `/wp-json/seeyou-monitor/v1/status` (abgefangen bei `init`, vor der REST-API). Das Tool nutzt `/?rest_route=…`, wenn `/.well-known/…` mit 403/404 ohne Agent-JSON antwortet. Signatur und Antwort sind identisch.
+- **Ausweichpfad WordPress:** Viele nginx-Server sperren Pfade mit Punkt (`location ~ /\. { deny all; }`). Das Plugin antwortet deshalb auch auf `/?rest_route=/osmium-digital-monitor/v1/status` und `/wp-json/osmium-digital-monitor/v1/status` (abgefangen bei `init`, vor der REST-API). Das Tool nutzt `/?rest_route=…`, wenn `/.well-known/…` mit 403/404 ohne Agent-JSON antwortet. Signatur und Antwort sind identisch.
 - **Weiterleitungen:** Leitet die Domain auf einen anderen Host weiter (z. B. `www.`), folgt das Tool der Weiterleitung einmal und signiert neu für den Ziel-Host.
+- **Agents vor 2.0** (`seeyou/monitor`, `seeyou-monitor`) antworten auf `/.well-known/seeyou-monitor` bzw. `/?rest_route=/seeyou-monitor/v1/status` und lesen die Header `X-Seeyou-Timestamp` / `X-Seeyou-Signature`. Das Tool sendet beide Header-Paare mit derselben Signatur. Antwortet der Webserver auf die aktuellen Pfade mit 403/404 ohne Agent-JSON oder einer Weiterleitung, versucht es danach die alten Pfade. Der Fallback entfällt, sobald alle Sites auf 2.x sind.
 
 ## Antwort
 
 | Feld | Typ | Pflicht | Inhalt |
 |---|---|---|---|
 | `schema` | int | ja | immer `1` |
-| `agent.name` | string | ja | `seeyou/monitor` (TYPO3) bzw. `seeyou-monitor` (WordPress) |
+| `agent.name` | string | ja | `osmium-digital/monitor` (TYPO3) bzw. `osmium-digital-monitor` (WordPress) |
 | `agent.version` | string | ja | SemVer des Agents |
 | `generated_at` | string | ja | ISO 8601 |
 | `cms.type` | string | ja | `typo3` oder `wordpress` |

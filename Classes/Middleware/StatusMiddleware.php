@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Seeyou\Monitor\Middleware;
+namespace OsmiumDigital\Monitor\Middleware;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use Seeyou\Monitor\Service\RequestAuthenticator;
-use Seeyou\Monitor\Service\StatusCollector;
-use Seeyou\Monitor\Service\TokenProvider;
+use OsmiumDigital\Monitor\Service\RequestAuthenticator;
+use OsmiumDigital\Monitor\Service\StatusCollector;
+use OsmiumDigital\Monitor\Service\TokenProvider;
 use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Http\NormalizedParams;
 
 /**
- * Answers GET /.well-known/seeyou-monitor for the seeyou Domain-Tool; every other request passes through untouched.
+ * Answers GET /.well-known/osmium-digital-monitor for the Domain-Tool; every other request passes through untouched.
  * Only over HTTPS and with a valid signature; there is no fallback.
  */
 final class StatusMiddleware implements MiddlewareInterface
 {
-    public const PATH = '/.well-known/seeyou-monitor';
+    public const PATH = '/.well-known/osmium-digital-monitor';
 
     public function __construct(
         private readonly TokenProvider $tokenProvider,
@@ -49,8 +49,8 @@ final class StatusMiddleware implements MiddlewareInterface
 
         $valid = $this->authenticator->isValid(
             $token,
-            $request->getHeaderLine('X-Seeyou-Timestamp'),
-            $request->getHeaderLine('X-Seeyou-Signature'),
+            $request->getHeaderLine('X-Osmium-Digital-Timestamp'),
+            $request->getHeaderLine('X-Osmium-Digital-Signature'),
             $request->getUri()->getHost(),
             time()
         );

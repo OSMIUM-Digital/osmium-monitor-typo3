@@ -1,2 +1,2 @@
-# cat=basic; type=string; label=Token aus dem seeyou Domain-Tool. Besser unter Admin Tools → seeyou Monitor eintragen: Dort wird er in der Datenbank gespeichert und übersteht Deployments. Die Umgebungsvariable SEEYOU_MONITOR_TOKEN hat Vorrang.
+# cat=basic; type=string; label=Token aus dem Domain-Tool. Besser unter Admin Tools → Osmium Digital Monitor eintragen: Dort wird er in der Datenbank gespeichert und übersteht Deployments. Die Umgebungsvariable OSMIUM_DIGITAL_MONITOR_TOKEN hat Vorrang.
 token =

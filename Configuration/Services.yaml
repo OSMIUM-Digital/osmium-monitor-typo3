@@ -4,12 +4,12 @@ services:
     autoconfigure: true
     public: false
 
-  Seeyou\Monitor\:
+  OsmiumDigital\Monitor\:
     resource: '../Classes/*'
 
-  Seeyou\Monitor\Middleware\StatusMiddleware:
+  OsmiumDigital\Monitor\Middleware\StatusMiddleware:
     public: true
 
-  Seeyou\Monitor\Controller\TokenModuleController:
+  OsmiumDigital\Monitor\Controller\TokenModuleController:
     public: true
     tags: ['backend.controller']

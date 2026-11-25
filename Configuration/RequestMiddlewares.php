@@ -1,13 +1,13 @@
 <?php
 
 /*
- * Runs before site resolution, so /.well-known/seeyou-monitor answers on every host of the installation,
+ * Runs before site resolution, so /.well-known/osmium-digital-monitor answers on every host of the installation,
  * also on domains without their own site configuration.
  */
 return [
     'frontend' => [
-        'seeyou/monitor/status' => [
-            'target' => \Seeyou\Monitor\Middleware\StatusMiddleware::class,
+        'osmium-digital/monitor/status' => [
+            'target' => \OsmiumDigital\Monitor\Middleware\StatusMiddleware::class,
             'after' => [
                 'typo3/cms-core/normalized-params-attribute',
             ],

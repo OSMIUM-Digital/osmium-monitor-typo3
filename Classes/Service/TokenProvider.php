@@ -2,21 +2,32 @@
 
 declare(strict_types=1);
 
-namespace Seeyou\Monitor\Service;
+namespace OsmiumDigital\Monitor\Service;
 
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Registry;
 
 /**
- * The token comes from the environment variable SEEYOU_MONITOR_TOKEN, then from the database (sys_registry, set in the
- * backend module "seeyou Monitor"), then from the extension configuration. The database survives deployments that
+ * The token comes from the environment variable OSMIUM_DIGITAL_MONITOR_TOKEN, then from the database (sys_registry, set in the
+ * backend module "Osmium Digital Monitor"), then from the extension configuration. The database survives deployments that
  * overwrite config/system/settings.php.
+ *
+ * Installations updated from seeyou/monitor 1.x keep working: each source falls back to the old name
+ * (SEEYOU_MONITOR_TOKEN, registry namespace and extension configuration "seeyou_monitor").
  */
 final class TokenProvider
 {
-    public const ENVIRONMENT_VARIABLE = 'SEEYOU_MONITOR_TOKEN';
+    public const ENVIRONMENT_VARIABLE = 'OSMIUM_DIGITAL_MONITOR_TOKEN';
 
-    public const REGISTRY_NAMESPACE = 'seeyou_monitor';
+    public const LEGACY_ENVIRONMENT_VARIABLE = 'SEEYOU_MONITOR_TOKEN';
+
+    public const REGISTRY_NAMESPACE = 'osmium_digital_monitor';
+
+    public const LEGACY_REGISTRY_NAMESPACE = 'seeyou_monitor';
+
+    public const EXTENSION_KEY = 'osmium_digital_monitor';
+
+    public const LEGACY_EXTENSION_KEY = 'seeyou_monitor';
 
     public const REGISTRY_KEY = 'token';
 
@@ -54,11 +65,13 @@ final class TokenProvider
     public function storeToken(string $token): void
     {
         $this->registry->set(self::REGISTRY_NAMESPACE, self::REGISTRY_KEY, $token);
+        $this->registry->remove(self::LEGACY_REGISTRY_NAMESPACE, self::REGISTRY_KEY);
     }
 
     public function removeStoredToken(): void
     {
         $this->registry->remove(self::REGISTRY_NAMESPACE, self::REGISTRY_KEY);
+        $this->registry->remove(self::LEGACY_REGISTRY_NAMESPACE, self::REGISTRY_KEY);
     }
 
     public static function isValid(string $token): bool
@@ -71,29 +84,47 @@ final class TokenProvider
      */
     private function resolve(): array
     {
-        $fromEnvironment = getenv(self::ENVIRONMENT_VARIABLE);
-        if (is_string($fromEnvironment) && trim($fromEnvironment) !== '') {
-            return ['token' => trim($fromEnvironment), 'source' => self::SOURCE_ENVIRONMENT];
+        foreach ([self::ENVIRONMENT_VARIABLE, self::LEGACY_ENVIRONMENT_VARIABLE] as $variable) {
+            $fromEnvironment = getenv($variable);
+            if (is_string($fromEnvironment) && trim($fromEnvironment) !== '') {
+                return ['token' => trim($fromEnvironment), 'source' => self::SOURCE_ENVIRONMENT];
+            }
         }
 
-        try {
-            $fromDatabase = trim((string)$this->registry->get(self::REGISTRY_NAMESPACE, self::REGISTRY_KEY, ''));
-        } catch (\Throwable) {
-            $fromDatabase = '';
-        }
-        if ($fromDatabase !== '') {
-            return ['token' => $fromDatabase, 'source' => self::SOURCE_DATABASE];
+        foreach ([self::REGISTRY_NAMESPACE, self::LEGACY_REGISTRY_NAMESPACE] as $namespace) {
+            try {
+                $fromDatabase = trim((string)$this->registry->get($namespace, self::REGISTRY_KEY, ''));
+            } catch (\Throwable) {
+                $fromDatabase = '';
+            }
+            if ($fromDatabase !== '') {
+                return ['token' => $fromDatabase, 'source' => self::SOURCE_DATABASE];
+            }
         }
 
-        try {
-            $fromConfiguration = trim((string)$this->extensionConfiguration->get('seeyou_monitor', 'token'));
-        } catch (\Throwable) {
-            $fromConfiguration = '';
-        }
-        if ($fromConfiguration !== '') {
-            return ['token' => $fromConfiguration, 'source' => self::SOURCE_EXTENSION_CONFIGURATION];
+        foreach ([self::EXTENSION_KEY, self::LEGACY_EXTENSION_KEY] as $extensionKey) {
+            try {
+                $fromConfiguration = trim((string)$this->readExtensionConfiguration($extensionKey));
+            } catch (\Throwable) {
+                $fromConfiguration = '';
+            }
+            if ($fromConfiguration !== '') {
+                return ['token' => $fromConfiguration, 'source' => self::SOURCE_EXTENSION_CONFIGURATION];
+            }
         }
 
         return ['token' => '', 'source' => self::SOURCE_NONE];
+    }
+
+    /**
+     * The old extension is no longer installed, so ExtensionConfiguration::get() may not know its key; read the raw value.
+     */
+    private function readExtensionConfiguration(string $extensionKey): mixed
+    {
+        if ($extensionKey === self::EXTENSION_KEY) {
+            return $this->extensionConfiguration->get($extensionKey, 'token');
+        }
+
+        return $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][$extensionKey]['token'] ?? '';
     }
 }

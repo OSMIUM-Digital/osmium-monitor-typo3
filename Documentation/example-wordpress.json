@@ -1,6 +1,6 @@
 {
     "schema": 1,
-    "agent": { "name": "seeyou-monitor", "version": "1.0.0" },
+    "agent": { "name": "osmium-digital-monitor", "version": "1.0.0" },
     "generated_at": "2026-10-23T04:00:03+02:00",
     "cms": { "type": "wordpress", "version": "6.6.2", "composer_mode": false, "context": "production", "debug": false },
     "php": { "version": "8.2.24", "extensions": ["curl", "gd", "mbstring", "mysqli"], "memory_limit": "256M" },

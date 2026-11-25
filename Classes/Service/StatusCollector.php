@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Seeyou\Monitor\Service;
+namespace OsmiumDigital\Monitor\Service;
 
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
@@ -20,7 +20,7 @@ final class StatusCollector
 {
     public const SCHEMA = 1;
 
-    public const AGENT_NAME = 'seeyou/monitor';
+    public const AGENT_NAME = 'osmium-digital/monitor';
 
     public const AGENT_VERSION = '1.1.0';
 

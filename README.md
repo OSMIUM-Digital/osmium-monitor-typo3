@@ -1,10 +1,10 @@
-# seeyou Monitor (TYPO3-Extension `seeyou_monitor`)
+# Osmium Digital Monitor (TYPO3-Extension `osmium_digital_monitor`)
 
-Liefert dem [seeyou Domain-Tool](https://github.com/tg-seeyou/domain-tool) den Stand einer TYPO3-Installation. Die Extension liest nur und ändert nichts. Sie antwortet ausschließlich auf signierte Anfragen des Tools.
+Liefert dem [Domain-Tool](https://github.com/tg-seeyou/domain-tool) den Stand einer TYPO3-Installation. Die Extension liest nur und ändert nichts. Sie antwortet ausschließlich auf signierte Anfragen des Tools.
 
 - TYPO3 12.4 bis 14, PHP 8.1 oder neuer
-- Composer-Paket `seeyou/monitor`, Extension-Key `seeyou_monitor`
-- Abruf: `GET https://<domain>/.well-known/seeyou-monitor`, nur über HTTPS und mit HMAC-Signatur
+- Composer-Paket `osmium-digital/monitor`, Extension-Key `osmium_digital_monitor`
+- Abruf: `GET https://<domain>/.well-known/osmium-digital-monitor`, nur über HTTPS und mit HMAC-Signatur
 - Protokoll: [Documentation/protocol.md](Documentation/protocol.md), Beispielantwort: [Documentation/example-typo3.json](Documentation/example-typo3.json)
 
 ## Was die Extension liefert
@@ -20,8 +20,8 @@ Daraus erkennt das Domain-Tool Sicherheitslücken, fällige Updates, TYPO3-, PHP
 ## Installation mit Composer
 
 ```bash
-composer config repositories.seeyou-monitor git git@github.com:tg-seeyou/seeyou-monitor-typo3.git
-composer require seeyou/monitor:^1.1
+composer config repositories.osmium-digital-monitor git git@github.com:tg-seeyou/seeyou-monitor-typo3.git
+composer require osmium-digital/monitor:^2.0
 vendor/bin/typo3 extension:setup
 ```
 
@@ -34,21 +34,21 @@ Das Repository ist privat. Typ `git` (nicht `vcs`) sorgt dafür, dass Composer p
 3. Im Workflow vor `composer install` setzen:
 
 ```bash
-export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/seeyou_monitor -o IdentitiesOnly=yes"
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/osmium_digital_monitor -o IdentitiesOnly=yes"
 ```
 
 Ein Beispiel sind die Workflows von `tg-seeyou/seeyou`.
 
 ## Installation ohne Composer (ZIP)
 
-1. ZIP aus dem [Release](https://github.com/tg-seeyou/seeyou-monitor-typo3/releases) herunterladen (`seeyou_monitor_1.1.0.zip`).
+1. ZIP aus dem [Release](https://github.com/tg-seeyou/seeyou-monitor-typo3/releases) herunterladen (`osmium_digital_monitor_2.0.0.zip`).
 2. Im Backend unter *Admin Tools → Erweiterungen* hochladen und aktivieren.
 
 ## Token eintragen
 
 Den Token zeigt das Domain-Tool unter *Monitoring → Website → CMS-Agent*.
 
-**Empfohlen: Backend-Modul *Admin Tools → seeyou Monitor*** (nur für Admins)
+**Empfohlen: Backend-Modul *Admin Tools → Osmium Digital Monitor*** (nur für Admins)
 
 - Token einfügen und speichern. Er wird in der Datenbank (`sys_registry`) gespeichert und übersteht deshalb Deployments, die `config/system/settings.php` aus dem Repository neu kopieren.
 - Das Modul zeigt, woher der aktive Token kommt, und zeigt ihn gekürzt an (erste und letzte vier Zeichen).
@@ -60,14 +60,14 @@ Danach im Domain-Tool „Jetzt abrufen“ klicken.
 
 | Reihenfolge | Quelle | Hinweis |
 |---|---|---|
-| 1 | Umgebungsvariable `SEEYOU_MONITOR_TOKEN` | z. B. in `.env`, in der Server-Konfiguration oder in DDEV (`.ddev/.env`) |
+| 1 | Umgebungsvariable `OSMIUM_DIGITAL_MONITOR_TOKEN` | z. B. in `.env`, in der Server-Konfiguration oder in DDEV (`.ddev/.env`) |
 | 2 | Datenbank (Backend-Modul) | empfohlen |
-| 3 | Extension-Konfiguration (*Admin Tools → Einstellungen → Extension-Konfiguration → seeyou_monitor*) | veraltet. Steht in `settings.php` und geht verloren, wenn ein Deployment diese Datei überschreibt. |
+| 3 | Extension-Konfiguration (*Admin Tools → Einstellungen → Extension-Konfiguration → osmium_digital_monitor*) | veraltet. Steht in `settings.php` und geht verloren, wenn ein Deployment diese Datei überschreibt. |
 
 Wer den Token in einer Datei auf dem Server pflegen möchte, kann ihn auch in `config/system/additional.php` setzen. Bei Deployer-Projekten liegt diese Datei in `shared/` und übersteht Deployments. Technisch ist das Variante 3, die Datei wird nach `settings.php` geladen und überschreibt deshalb deren Wert:
 
 ```php
-$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['seeyou_monitor']['token'] = '…';
+$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['osmium_digital_monitor']['token'] = '…';
 ```
 
 ## Prüfen
@@ -75,7 +75,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['seeyou_monitor']['token'] = '…';
 Ohne Signatur lässt sich nur prüfen, ob die Extension erreichbar ist:
 
 ```bash
-curl -i https://<domain>/.well-known/seeyou-monitor
+curl -i https://<domain>/.well-known/osmium-digital-monitor
 ```
 
 | Antwort | Bedeutung |
@@ -92,10 +92,24 @@ Die Extension antwortet vor der Site-Auflösung. Sie funktioniert deshalb auf je
 
 ## Update
 
-- **Composer:** `composer update seeyou/monitor`, danach normal deployen.
+- **Composer:** `composer update osmium-digital/monitor`, danach normal deployen.
 - **ZIP:** neues ZIP im Extension-Manager hochladen.
 
 Das Domain-Tool meldet „CMS-Agent veraltet“ (Info), solange eine ältere Version installiert ist. Der Token bleibt bei einem Update erhalten.
+
+### Umstieg von `seeyou/monitor` 1.x
+
+Ab 2.0 heißen Paket, Extension-Key, Namespace, Endpunkt und Header anders (`osmium-digital/monitor`, `osmium_digital_monitor`, `/.well-known/osmium-digital-monitor`, `X-Osmium-Digital-*`). Composer sieht ein neues Paket:
+
+```bash
+composer config repositories.osmium-digital-monitor git git@github.com:tg-seeyou/seeyou-monitor-typo3.git
+composer config --unset repositories.seeyou-monitor
+composer remove seeyou/monitor --no-update
+composer require osmium-digital/monitor:^2.0
+vendor/bin/typo3 extension:setup
+```
+
+Ein vorhandener Token muss nicht neu eingetragen werden: Die Extension liest auch die alten Quellen (`SEEYOU_MONITOR_TOKEN`, Datenbank-Eintrag und Extension-Konfiguration `seeyou_monitor`). Beim nächsten Speichern im Backend-Modul landet der Token unter dem neuen Namen. Das Domain-Tool fragt zuerst den neuen Endpunkt ab und fällt bei 403/404 auf den alten zurück, sodass 1.x und 2.x gleichzeitig im Einsatz sein können.
 
 ## Entwicklung
 
@@ -106,15 +120,15 @@ vendor/bin/phpunit
 
 | Datei | Aufgabe |
 |---|---|
-| `Classes/Middleware/StatusMiddleware.php` | beantwortet `/.well-known/seeyou-monitor` |
+| `Classes/Middleware/StatusMiddleware.php` | beantwortet `/.well-known/osmium-digital-monitor` |
 | `Classes/Service/RequestAuthenticator.php` | prüft Zeitstempel und Signatur |
 | `Classes/Service/TokenProvider.php` | liefert den Token aus Umgebung, Datenbank oder Extension-Konfiguration |
 | `Classes/Service/StatusCollector.php` | sammelt die Daten, enthält `AGENT_VERSION` |
-| `Classes/Controller/TokenModuleController.php` | Backend-Modul *Admin Tools → seeyou Monitor* |
+| `Classes/Controller/TokenModuleController.php` | Backend-Modul *Admin Tools → Osmium Digital Monitor* |
 
 Das Protokoll ist im Domain-Tool unter `docs/cms-agent/` verbindlich festgelegt. Änderungen erst dort machen und dann hierher kopieren.
 
-Zum Testen in einer TYPO3-Installation mit DDEV (z. B. `seeyou-typo3`) den Token in `.ddev/.env` als `SEEYOU_MONITOR_TOKEN` setzen.
+Zum Testen in einer TYPO3-Installation mit DDEV (z. B. `seeyou-typo3`) den Token in `.ddev/.env` als `OSMIUM_DIGITAL_MONITOR_TOKEN` setzen.
 
 Achtung beim Backend-Modul: Das Formularfeld darf nicht `token` heißen. TYPO3 nutzt diesen Parameter für den CSRF-Schutz der Modul-URL, ein gleichnamiges POST-Feld leitet auf den Login um.
 
@@ -127,8 +141,8 @@ Achtung beim Backend-Modul: Das Formularfeld darf nicht `token` heißen. TYPO3 n
    ```
 3. ZIP bauen und als Release veröffentlichen:
    ```bash
-   git archive --format=zip --prefix=seeyou_monitor/ -o seeyou_monitor_X.Y.Z.zip vX.Y.Z
-   gh release create vX.Y.Z seeyou_monitor_X.Y.Z.zip --title "seeyou Monitor X.Y.Z" --notes "…"
+   git archive --format=zip --prefix=osmium_digital_monitor/ -o osmium_digital_monitor_X.Y.Z.zip vX.Y.Z
+   gh release create vX.Y.Z osmium_digital_monitor_X.Y.Z.zip --title "Osmium Digital Monitor X.Y.Z" --notes "…"
    ```
 4. Im Domain-Tool `WebsiteMonitoringRules::LATEST_AGENT_VERSIONS` anheben und deployen.
-5. Die Projekte per `composer update seeyou/monitor` aktualisieren.
+5. Die Projekte per `composer update osmium-digital/monitor` aktualisieren.

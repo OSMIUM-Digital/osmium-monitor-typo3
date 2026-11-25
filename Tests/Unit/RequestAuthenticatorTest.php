@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Seeyou\Monitor\Tests\Unit;
+namespace OsmiumDigital\Monitor\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Seeyou\Monitor\Service\RequestAuthenticator;
+use OsmiumDigital\Monitor\Service\RequestAuthenticator;
 
 final class RequestAuthenticatorTest extends TestCase
 {

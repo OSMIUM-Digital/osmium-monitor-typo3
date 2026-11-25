@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:seeyou_monitor/Resources/Private/Language/locallang_mod.xlf">
+    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:osmium_digital_monitor/Resources/Private/Language/locallang_mod.xlf">
         <body>
             <trans-unit id="mlang_tabs_tab">
-                <source>seeyou Monitor</source>
-                <target>seeyou Monitor</target>
+                <source>Osmium Digital Monitor</source>
+                <target>Osmium Digital Monitor</target>
             </trans-unit>
             <trans-unit id="mlang_labels_tablabel">
-                <source>Token for the seeyou Domain-Tool</source>
-                <target>Token für das seeyou Domain-Tool</target>
+                <source>Token for the Domain-Tool</source>
+                <target>Token für das Domain-Tool</target>
             </trans-unit>
             <trans-unit id="mlang_labels_tabdescr">
-                <source>Stores the token of the seeyou Domain-Tool in the database, so it survives deployments.</source>
-                <target>Speichert den Token des seeyou Domain-Tools in der Datenbank, damit er Deployments übersteht.</target>
+                <source>Stores the token of the Domain-Tool in the database, so it survives deployments.</source>
+                <target>Speichert den Token des Domain-Tools in der Datenbank, damit er Deployments übersteht.</target>
             </trans-unit>
         </body>
     </file>
