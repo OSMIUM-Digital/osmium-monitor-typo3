@@ -56,7 +56,7 @@ Betrifft [StatusCollector.php](../Classes/Service/StatusCollector.php) und [prot
 
 - **Agent → Tool:** `GET /api/updater/v1/jobs`, `POST …/jobs/{id}/claim|heartbeat|result`.
   Header `X-Osmium-Digital-Timestamp` und `-Signature` = `HMAC-SHA256(token, timestamp \n method \n path \n sha256(body))`, ±300 s. Die Logik aus [RequestAuthenticator.php](../Classes/Service/RequestAuthenticator.php) und die Tests lassen sich wiederverwenden.
-- **Tool → Agent (Job-Inhalt):** zusätzlich mit **Ed25519** signiert. Der Private Key liegt **nicht** in der Web-App-DB (eigener Signing-Dienst oder Secret, wenigstens ein getrenntes Secret). Der Public Key ist im PHAR eingebaut.
+- **Tool → Agent (Job-Inhalt):** zusätzlich mit **Ed25519** signiert. Der Private Key liegt **nicht** in der Web-App-DB (eigener Signing-Dienst oder Secret, wenigstens ein getrenntes Secret). Der Public Key steht in der `config.json` des Updaters (`job_public_key`, Rechte `0600`). Wer diese Datei ändern kann, kontrolliert den Server ohnehin; Schlüssel lassen sich so ohne neues PHAR-Release wechseln.
   Ein Einbruch in die Tool-DB reicht dann nicht, um Updates auf Servern auszulösen.
 - **Der Job enthält nur Daten, keine Befehle:** `{id, website_id, mode: patch|minor|dry_run, packages: [...], not_before, expires_at, nonce}`. Paketnamen werden per Regex geprüft. `website_id`, `nonce` und `expires_at` schützen gegen Replay und gegen Jobs, die für einen anderen Server gedacht sind.
 
