@@ -141,7 +141,8 @@ Achtung beim Backend-Modul: Das Formularfeld darf nicht `token` heißen. TYPO3 n
    ```
 3. ZIP bauen und als Release veröffentlichen:
    ```bash
-   git archive --format=zip --prefix=osmium_digital_monitor/ -o osmium_digital_monitor_X.Y.Z.zip vX.Y.Z
+   # ohne Unterordner: der Extension-Manager entpackt direkt in typo3conf/ext/<key>/ und erwartet dort composer.json
+   git archive --format=zip -o osmium_digital_monitor_X.Y.Z.zip vX.Y.Z
    gh release create vX.Y.Z osmium_digital_monitor_X.Y.Z.zip --title "Osmium Digital Monitor X.Y.Z" --notes "…"
    ```
 4. Im Domain-Tool `WebsiteMonitoringRules::LATEST_AGENT_VERSIONS` anheben und deployen.
