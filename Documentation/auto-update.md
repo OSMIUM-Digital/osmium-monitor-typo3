@@ -65,7 +65,7 @@ Betrifft [StatusCollector.php](../Classes/Service/StatusCollector.php) und [prot
 1. Cron alle 15 Min. mit `flock` (nie zwei Läufe parallel). Jeder Lauf schickt auch ohne Job einen Heartbeat, damit das Tool merkt, wenn der Cron ausfällt.
 2. Job abholen, Signatur prüfen, Job beanspruchen.
 3. **Vorab-Checks:** Speicherplatz, PHP-CLI-Version = `config.platform.php` = Web-PHP (aus den Monitor-Daten), `composer validate`, Schreibrechte, keine lokal geänderten Pakete.
-4. **Backup:** `composer.json`, `composer.lock`, `vendor/`, `public/_assets`, DB-Dump (`mysqldump`, sonst ein PHP-basierter Export).
+4. **Backup:** `composer.json`, `composer.lock`, `vendor/`, `public/_assets`. Die Datenbank wird nicht gesichert: `extension:setup` ergänzt nur Tabellen und Felder, die Website läuft nach einem Rollback auch mit dem erweiterten Schema. Upgrade-Wizards führt der Updater nicht aus.
 5. `composer update <pakete> --with-dependencies --no-interaction --no-progress` mit `COMPOSER_MEMORY_LIMIT=-1` und vorher `composer audit`.
 6. `vendor/bin/typo3 extension:setup` und `cache:flush`. Bei Minor-Updates offene Upgrade-Wizards nur melden, nicht ausführen.
 7. **OPcache:** Ein CLI-Flush leert den Cache von FPM nicht. Je nach Hoster ist ein FPM-Reload nötig oder kurz warten (`validate_timestamps`). Das wird pro Hoster konfiguriert.
