@@ -22,7 +22,7 @@ final class StatusCollector
 
     public const AGENT_NAME = 'osmium-digital/monitor';
 
-    public const AGENT_VERSION = '1.1.0';
+    public const AGENT_VERSION = '2.0.0';
 
     public function __construct(
         private readonly PackageManager $packageManager,
