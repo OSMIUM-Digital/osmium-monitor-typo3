@@ -6,6 +6,7 @@ Liefert dem [Domain-Tool](https://github.com/tg-seeyou/domain-tool) den Stand ei
 - Composer-Paket `osmium-digital/monitor`, Extension-Key `osmium_digital_monitor`
 - Abruf: `GET https://<domain>/.well-known/osmium-digital-monitor`, nur über HTTPS und mit HMAC-Signatur
 - Protokoll: [Documentation/protocol.md](Documentation/protocol.md), Beispielantwort: [Documentation/example-typo3.json](Documentation/example-typo3.json)
+- Konzept Auto-Updates über das Domain-Tool (noch nicht umgesetzt): [Documentation/auto-update.md](Documentation/auto-update.md)
 
 ## Was die Extension liefert
 
