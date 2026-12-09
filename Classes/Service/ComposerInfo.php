@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace OsmiumDigital\Monitor\Service;
 
 /**
- * Reads the Composer state of the project for the Domain-Tool's auto-update (Documentation/auto-update.md). Read-only.
+ * Reads the Composer state of the project for the Domain-Tool's auto-update. Read-only.
  *
  * - platform_php: config.platform.php from composer.json, the PHP version Composer resolves dependencies against
  * - lock_hash: SHA-256 of composer.lock, changes whenever installed packages change; lets the tool check after an update

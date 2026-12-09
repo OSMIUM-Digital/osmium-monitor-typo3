@@ -14,7 +14,7 @@ use TYPO3\CMS\Core\Registry;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 /**
- * Collects the installation state in the format of protocol schema 1 (Documentation/protocol.md). Read-only.
+ * Collects the installation state in the format of protocol schema 1. Read-only.
  */
 final class StatusCollector
 {

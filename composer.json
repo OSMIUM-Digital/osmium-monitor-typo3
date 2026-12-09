@@ -2,10 +2,16 @@
     "name": "osmium-digital/monitor",
     "type": "typo3-cms-extension",
     "description": "Liefert dem Domain-Tool signiert und nur lesend den Stand der Installation (TYPO3-, PHP- und Datenbankversion, Extensions, Scheduler).",
+    "keywords": ["typo3", "typo3-extension", "typo3-cms", "monitoring"],
+    "homepage": "https://github.com/OSMIUM-Digital/osmium-monitor-typo3",
     "license": "GPL-2.0-or-later",
     "authors": [
         { "name": "Osmium Digital", "homepage": "https://www.osmium-digital.de" }
     ],
+    "support": {
+        "issues": "https://github.com/OSMIUM-Digital/osmium-monitor-typo3/issues",
+        "source": "https://github.com/OSMIUM-Digital/osmium-monitor-typo3"
+    },
     "require": {
         "php": "^8.1",
         "typo3/cms-core": "^12.4 || ^13.4 || ^14.0"
